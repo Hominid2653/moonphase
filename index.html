@@ -14,9 +14,7 @@
       --mid: #0d1826;
       --glow: rgba(201,169,110,0.18);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Cormorant Garamond', serif;
       background-color: var(--deep);
@@ -24,18 +22,9 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-
-    /* Starfield */
-    .starfield {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
+    .starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .star {
-      position: absolute;
-      border-radius: 50%;
-      background: white;
+      position: absolute; border-radius: 50%; background: white;
       animation: twinkle var(--dur, 3s) ease-in-out infinite;
       animation-delay: var(--delay, 0s);
     }
@@ -43,21 +32,13 @@
       0%, 100% { opacity: var(--min-op, 0.2); transform: scale(1); }
       50% { opacity: 1; transform: scale(1.4); }
     }
-
-    /* Grain overlay */
     body::before {
       content: '';
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.6;
+      pointer-events: none; z-index: 1; opacity: 0.6;
     }
-
     .container { position: relative; z-index: 2; }
-
-    /* Header */
     .site-title {
       font-family: 'Cinzel', serif;
       letter-spacing: 0.25em;
@@ -65,196 +46,108 @@
       text-shadow: 0 0 40px rgba(201,169,110,0.5);
     }
     .site-subtitle {
-      letter-spacing: 0.35em;
-      font-style: italic;
-      font-size: 0.85rem;
-      color: rgba(184,196,208,0.55);
+      letter-spacing: 0.35em; font-style: italic;
+      font-size: 0.85rem; color: rgba(184,196,208,0.55);
     }
-
-    /* Decorative line */
-    .deco-line {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      color: var(--gold);
-      opacity: 0.4;
-    }
+    .deco-line { display: flex; align-items: center; gap: 1rem; color: var(--gold); opacity: 0.4; }
     .deco-line::before, .deco-line::after {
-      content: '';
-      flex: 1;
-      height: 1px;
+      content: ''; flex: 1; height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
-
-    /* Date picker */
     input[type="date"] {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
       background: rgba(13,24,38,0.8);
       border: 1px solid rgba(201,169,110,0.3);
-      color: var(--silver);
-      padding: 0.65rem 1.2rem;
-      border-radius: 2px;
-      outline: none;
+      color: var(--silver); padding: 0.65rem 1.2rem;
+      border-radius: 2px; outline: none;
       transition: border-color 0.3s, box-shadow 0.3s;
-      cursor: pointer;
-      color-scheme: dark;
+      cursor: pointer; color-scheme: dark;
     }
-    input[type="date"]:hover,
-    input[type="date"]:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 18px var(--glow);
+    input[type="date"]:hover, input[type="date"]:focus {
+      border-color: var(--gold); box-shadow: 0 0 18px var(--glow);
     }
-
-    /* Button */
     .btn-oracle {
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 0.7rem 2rem;
-      cursor: pointer;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
+      font-family: 'Cinzel', serif; font-size: 0.78rem;
+      letter-spacing: 0.2em; background: transparent;
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: 0.7rem 2rem; cursor: pointer;
+      transition: all 0.3s; position: relative; overflow: hidden;
     }
     .btn-oracle::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--gold);
-      transform: translateX(-100%);
-      transition: transform 0.3s;
-      z-index: -1;
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold); transform: translateX(-100%);
+      transition: transform 0.3s; z-index: -1;
     }
     .btn-oracle:hover::before { transform: translateX(0); }
     .btn-oracle:hover { color: var(--deep); }
     .btn-oracle:active { transform: scale(0.97); }
-
-    /* Moon display */
     .moon-card {
       background: linear-gradient(135deg, rgba(13,24,38,0.9) 0%, rgba(6,11,20,0.95) 100%);
-      border: 1px solid rgba(201,169,110,0.15);
-      border-radius: 4px;
+      border: 1px solid rgba(201,169,110,0.15); border-radius: 4px;
       box-shadow: 0 0 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(201,169,110,0.1);
       animation: fadeIn 0.6s ease;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-
-    .moon-image-wrap {
-      position: relative;
-      display: inline-block;
-    }
+    .moon-image-wrap { position: relative; display: inline-block; }
     .moon-image-wrap::after {
-      content: '';
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
+      content: ''; position: absolute; inset: -12px; border-radius: 50%;
       background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
-      pointer-events: none;
-      animation: pulse-glow 3s ease-in-out infinite;
+      pointer-events: none; animation: pulse-glow 3s ease-in-out infinite;
     }
     @keyframes pulse-glow {
       0%, 100% { opacity: 0.6; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.08); }
+      50%       { opacity: 1;   transform: scale(1.08); }
     }
-
     .moon-img {
-      border-radius: 50%;
-      border: 1px solid rgba(201,169,110,0.2);
-      box-shadow: 0 0 40px rgba(0,0,0,0.8);
-      display: block;
+      border-radius: 50%; border: 1px solid rgba(201,169,110,0.2);
+      box-shadow: 0 0 40px rgba(0,0,0,0.8); display: block;
     }
-
-    /* Phase name */
-    .phase-name {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      letter-spacing: 0.15em;
-    }
-
-    /* Stat pill */
+    .phase-name { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 0.15em; }
     .stat-item {
       background: rgba(201,169,110,0.05);
       border: 1px solid rgba(201,169,110,0.12);
-      border-radius: 2px;
-      padding: 0.6rem 1rem;
-      text-align: center;
+      border-radius: 2px; padding: 0.6rem 1rem; text-align: center;
     }
     .stat-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: rgba(184,196,208,0.45);
-      margin-bottom: 0.2rem;
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(184,196,208,0.45); margin-bottom: 0.2rem;
     }
-    .stat-value {
-      font-size: 1.1rem;
-      color: var(--silver);
-    }
-
-    /* Illumination bar */
-    .illum-bar-bg {
-      height: 3px;
-      background: rgba(201,169,110,0.1);
-      border-radius: 99px;
-      overflow: hidden;
-    }
+    .stat-value { font-size: 1.1rem; color: var(--silver); }
+    .illum-bar-bg { height: 3px; background: rgba(201,169,110,0.1); border-radius: 99px; overflow: hidden; }
     .illum-bar-fill {
       height: 100%;
       background: linear-gradient(90deg, rgba(201,169,110,0.4), var(--gold));
-      border-radius: 99px;
-      transition: width 1s ease;
+      border-radius: 99px; transition: width 1s ease;
     }
-
-    /* Phase emoji map */
-    .phase-symbol {
-      font-size: 3.5rem;
-      line-height: 1;
-      filter: drop-shadow(0 0 12px rgba(201,169,110,0.5));
-    }
-
-    /* Loading spinner */
+    .phase-symbol { font-size: 5rem; line-height: 1; filter: drop-shadow(0 0 18px rgba(201,169,110,0.5)); }
     .spinner {
       width: 36px; height: 36px;
       border: 2px solid rgba(201,169,110,0.15);
-      border-top-color: var(--gold);
-      border-radius: 50%;
+      border-top-color: var(--gold); border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Error */
     .error-box {
       border: 1px solid rgba(220,80,80,0.3);
-      background: rgba(220,80,80,0.05);
-      color: #e08080;
-      padding: 1rem 1.5rem;
-      border-radius: 2px;
-      font-style: italic;
+      background: rgba(220,80,80,0.05); color: #e08080;
+      padding: 1rem 1.5rem; border-radius: 2px; font-style: italic;
     }
-
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--deep); }
     ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); border-radius: 2px; }
   </style>
 </head>
 <body>
-
-  <!-- Starfield -->
   <div class="starfield" id="starfield"></div>
 
   <div class="container max-w-2xl mx-auto px-6 py-14">
 
     <!-- Header -->
     <header class="text-center mb-12">
-      <div class="text-4xl mb-4">🌙</div>
+      <div class="text-5xl mb-4">🌙</div>
       <h1 class="site-title text-3xl md:text-4xl mb-3">Lunar Oracle</h1>
       <p class="site-subtitle mb-6">Moon Phase Tracker</p>
       <div class="deco-line"><span>✦</span></div>
@@ -262,7 +155,7 @@
 
     <!-- Date Picker -->
     <section class="text-center mb-10">
-      <p class="text-sm tracking-widest uppercase mb-5" style="color:rgba(184,196,208,0.45); letter-spacing:0.3em; font-size:0.7rem;">
+      <p class="mb-5" style="color:rgba(184,196,208,0.45); letter-spacing:0.3em; font-size:0.7rem; text-transform:uppercase;">
         Choose a date to consult the moon
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -271,7 +164,7 @@
       </div>
     </section>
 
-    <!-- Result -->
+    <!-- Result area -->
     <div id="result"></div>
 
   </div>
