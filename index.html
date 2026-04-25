@@ -33,22 +33,16 @@
       50% { opacity: 1; transform: scale(1.4); }
     }
     body::before {
-      content: '';
-      position: fixed; inset: 0;
+      content: ''; position: fixed; inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
       pointer-events: none; z-index: 1; opacity: 0.6;
     }
     .container { position: relative; z-index: 2; }
     .site-title {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.25em;
-      color: var(--gold);
-      text-shadow: 0 0 40px rgba(201,169,110,0.5);
+      font-family: 'Cinzel', serif; letter-spacing: 0.25em;
+      color: var(--gold); text-shadow: 0 0 40px rgba(201,169,110,0.5);
     }
-    .site-subtitle {
-      letter-spacing: 0.35em; font-style: italic;
-      font-size: 0.85rem; color: rgba(184,196,208,0.55);
-    }
+    .site-subtitle { letter-spacing: 0.35em; font-style: italic; font-size: 0.85rem; color: rgba(184,196,208,0.55); }
     .deco-line { display: flex; align-items: center; gap: 1rem; color: var(--gold); opacity: 0.4; }
     .deco-line::before, .deco-line::after {
       content: ''; flex: 1; height: 1px;
@@ -56,31 +50,29 @@
     }
     input[type="date"] {
       font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
-      background: rgba(13,24,38,0.8);
-      border: 1px solid rgba(201,169,110,0.3);
-      color: var(--silver); padding: 0.65rem 1.2rem;
-      border-radius: 2px; outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s;
+      background: rgba(13,24,38,0.8); border: 1px solid rgba(201,169,110,0.3);
+      color: var(--silver); padding: 0.65rem 1.2rem; border-radius: 2px;
+      outline: none; transition: border-color 0.3s, box-shadow 0.3s;
       cursor: pointer; color-scheme: dark;
     }
     input[type="date"]:hover, input[type="date"]:focus {
       border-color: var(--gold); box-shadow: 0 0 18px var(--glow);
     }
     .btn-oracle {
-      font-family: 'Cinzel', serif; font-size: 0.78rem;
-      letter-spacing: 0.2em; background: transparent;
-      border: 1px solid var(--gold); color: var(--gold);
-      padding: 0.7rem 2rem; cursor: pointer;
-      transition: all 0.3s; position: relative; overflow: hidden;
+      font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.2em;
+      background: transparent; border: 1px solid var(--gold); color: var(--gold);
+      padding: 0.7rem 2rem; cursor: pointer; transition: all 0.3s;
+      position: relative; overflow: hidden;
     }
     .btn-oracle::before {
-      content: ''; position: absolute; inset: 0;
-      background: var(--gold); transform: translateX(-100%);
-      transition: transform 0.3s; z-index: -1;
+      content: ''; position: absolute; inset: 0; background: var(--gold);
+      transform: translateX(-100%); transition: transform 0.3s; z-index: -1;
     }
     .btn-oracle:hover::before { transform: translateX(0); }
     .btn-oracle:hover { color: var(--deep); }
     .btn-oracle:active { transform: scale(0.97); }
+
+    /* Moon card */
     .moon-card {
       background: linear-gradient(135deg, rgba(13,24,38,0.9) 0%, rgba(6,11,20,0.95) 100%);
       border: 1px solid rgba(201,169,110,0.15); border-radius: 4px;
@@ -101,39 +93,93 @@
       0%, 100% { opacity: 0.6; transform: scale(1); }
       50%       { opacity: 1;   transform: scale(1.08); }
     }
-    .moon-img {
-      border-radius: 50%; border: 1px solid rgba(201,169,110,0.2);
-      box-shadow: 0 0 40px rgba(0,0,0,0.8); display: block;
-    }
     .phase-name { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 0.15em; }
     .stat-item {
-      background: rgba(201,169,110,0.05);
-      border: 1px solid rgba(201,169,110,0.12);
+      background: rgba(201,169,110,0.05); border: 1px solid rgba(201,169,110,0.12);
       border-radius: 2px; padding: 0.6rem 1rem; text-align: center;
     }
-    .stat-label {
-      font-size: 0.65rem; letter-spacing: 0.25em;
-      text-transform: uppercase; color: rgba(184,196,208,0.45); margin-bottom: 0.2rem;
-    }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(184,196,208,0.45); margin-bottom: 0.2rem; }
     .stat-value { font-size: 1.1rem; color: var(--silver); }
     .illum-bar-bg { height: 3px; background: rgba(201,169,110,0.1); border-radius: 99px; overflow: hidden; }
-    .illum-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, rgba(201,169,110,0.4), var(--gold));
-      border-radius: 99px; transition: width 1s ease;
+    .illum-bar-fill { height: 100%; background: linear-gradient(90deg, rgba(201,169,110,0.4), var(--gold)); border-radius: 99px; transition: width 1s ease; }
+
+    /* Astrology section */
+    .astro-section {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(201,169,110,0.1);
+      padding-top: 1.5rem;
+      animation: fadeIn 0.8s ease 0.3s both;
     }
-    .phase-symbol { font-size: 5rem; line-height: 1; filter: drop-shadow(0 0 18px rgba(201,169,110,0.5)); }
+    .astro-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold);
+      opacity: 0.7; text-align: center; margin-bottom: 1.2rem;
+    }
+    .astro-tabs {
+      display: flex; gap: 0; margin-bottom: 1.2rem;
+      border: 1px solid rgba(201,169,110,0.15); border-radius: 2px; overflow: hidden;
+    }
+    .astro-tab {
+      flex: 1; font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      background: transparent; border: none; color: rgba(184,196,208,0.4);
+      padding: 0.6rem 0.4rem; cursor: pointer;
+      transition: all 0.25s; border-right: 1px solid rgba(201,169,110,0.1);
+    }
+    .astro-tab:last-child { border-right: none; }
+    .astro-tab.active { background: rgba(201,169,110,0.1); color: var(--gold); }
+    .astro-tab:hover:not(.active) { color: rgba(184,196,208,0.7); background: rgba(201,169,110,0.04); }
+
+    .astro-content { min-height: 80px; }
+    .astro-panel { display: none; animation: fadeIn 0.4s ease; }
+    .astro-panel.visible { display: block; }
+
+    .astro-text {
+      font-size: 1rem; line-height: 1.8;
+      color: rgba(184,196,208,0.8); font-style: italic;
+    }
+    .astro-text p { margin-bottom: 0.8rem; }
+    .astro-text p:last-child { margin-bottom: 0; }
+
+    .astro-keyword-row {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;
+    }
+    .astro-keyword {
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border: 1px solid rgba(201,169,110,0.2);
+      color: rgba(201,169,110,0.7); padding: 0.25rem 0.7rem; border-radius: 1px;
+    }
+
+    .astro-loading {
+      display: flex; align-items: center; gap: 0.8rem;
+      color: rgba(184,196,208,0.4); font-size: 0.85rem; font-style: italic;
+      padding: 1rem 0;
+    }
+    .astro-loading-dots span {
+      display: inline-block; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold); opacity: 0.4;
+      animation: dot-pulse 1.4s ease-in-out infinite;
+    }
+    .astro-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .astro-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot-pulse {
+      0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+      40%           { opacity: 1;   transform: scale(1.2); }
+    }
+
+    /* Spinner */
     .spinner {
-      width: 36px; height: 36px;
-      border: 2px solid rgba(201,169,110,0.15);
+      width: 36px; height: 36px; border: 2px solid rgba(201,169,110,0.15);
       border-top-color: var(--gold); border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
     .error-box {
-      border: 1px solid rgba(220,80,80,0.3);
-      background: rgba(220,80,80,0.05); color: #e08080;
-      padding: 1rem 1.5rem; border-radius: 2px; font-style: italic;
+      border: 1px solid rgba(220,80,80,0.3); background: rgba(220,80,80,0.05);
+      color: #e08080; padding: 1rem 1.5rem; border-radius: 2px; font-style: italic;
     }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--deep); }
@@ -145,26 +191,23 @@
 
   <div class="container max-w-2xl mx-auto px-6 py-14">
 
-    <!-- Header -->
     <header class="text-center mb-12">
       <div class="text-5xl mb-4">🌙</div>
       <h1 class="site-title text-3xl md:text-4xl mb-3">Lunar Oracle</h1>
-      <p class="site-subtitle mb-6">Moon Phase Tracker</p>
+      <p class="site-subtitle mb-6">Moon Phase &amp; Astrology Tracker</p>
       <div class="deco-line"><span>✦</span></div>
     </header>
 
-    <!-- Date Picker -->
     <section class="text-center mb-10">
-      <p class="mb-5" style="color:rgba(184,196,208,0.45); letter-spacing:0.3em; font-size:0.7rem; text-transform:uppercase;">
+      <p class="mb-5" style="color:rgba(184,196,208,0.45);letter-spacing:0.3em;font-size:0.7rem;text-transform:uppercase;">
         Choose a date to consult the moon
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <input type="date" id="dateInput" />
-        <button class="btn-oracle" id="fetchBtn">Reveal Phase</button>
+        <button class="btn-oracle" id="fetchBtn">Reveal Oracle</button>
       </div>
     </section>
 
-    <!-- Result area -->
     <div id="result"></div>
 
   </div>
